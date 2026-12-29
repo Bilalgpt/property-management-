@@ -3,107 +3,165 @@
 <head>
 <meta charset="utf-8">
 <title>Lintel rental demo</title>
-<meta name="claude:search" content="Clickable product demo of property management software for long-term rentals, with sample data. Switch between manager, tenant and owner views to report a repair, send a quote, approve it, collect rent and send an owner update. Opens on a night street of buildings whose windows show which homes have paid. Also known as a landlord software prototype or rental management app mock-up.">
+<meta name="claude:search" content="Clickable product demo of property management software for long-term rentals, with sample data. Switch between manager, tenant and owner views to report a repair, send a quote, approve it, collect rent and send an owner update. Opens on an animated evening street of buildings whose windows show which homes have paid. Also known as a landlord software prototype or rental management app mock-up.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%2328112f'/%3E%3Cpath d='M5 5h18v4H5z' fill='%23ffb61f'/%3E%3Cpath d='M8 11h12v12H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#161017);--panel:light-dark(#f5f1f6,#221926);--ink:light-dark(#1f1323,#f4edf6);--mute:light-dark(#655769,#b9abbe);
---line:light-dark(#dfd5e2,#423447);--bar:light-dark(#7a3f8a,#b684c6);--red:light-dark(#b3261e,#ff9485);--redbg:light-dark(#fde9e6,#48201c);
---ok:light-dark(#1b6640,#86d8a9);--okbg:light-dark(#e4f3ea,#193526);--warn:light-dark(#7a4b00,#ffc95c);--warnbg:light-dark(#fff0cf,#43300d);
---night:#35193d;--lit:#ffb61f}
+--bg:light-dark(#f7f3f5,#140d16);--card:light-dark(#fff,#201725);--panel:light-dark(#f4eef4,#2b2031);--ink:light-dark(#22132a,#f5eef6);--mute:light-dark(#665869,#bbadc0);
+--line:light-dark(#e6dce6,#3b2d41);--bar:light-dark(#7a3f8a,#b684c6);--bar2:light-dark(#cdb2d4,#5f4468);--red:light-dark(#b3261e,#ff9d8f);--redbg:light-dark(#fde9e6,#48201c);
+--ok:light-dark(#1b6640,#86d8a9);--okbg:light-dark(#e2f3e8,#193526);--warn:light-dark(#7a4b00,#ffc95c);--warnbg:light-dark(#fff0cf,#43300d);
+--shade:light-dark(0 1px 2px #35193d14,0 1px 2px #0008),light-dark(0 10px 28px -14px #35193d38,0 10px 28px -14px #000c);
+--night:#28112f;--lit:#ffb61f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:700;text-wrap:balance;outline:0}
-h2{font-size:21px;line-height:1.2;margin:0 0 14px}h3{font-size:16px;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1280px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.06;margin:0;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}h3{font-size:16px;line-height:1.35;margin:0}
 p{margin:0}.mute{color:var(--mute)}.small{font-size:14px}
-button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
-h1:focus-visible{outline:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500;text-decoration:none;color:var(--ink)}
-.btn:hover{border-color:var(--ink)}.btn.go{background:var(--lit);border-color:var(--lit);color:#1f1323;font-weight:700}.btn.go:hover{background:#ffc74f}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lit);outline-offset:2px}h1:focus-visible{outline:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--bar)}.btn.go{background:var(--lit);border-color:var(--lit);color:#22132a;font-weight:700}.btn.go:hover{background:#ffc850}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
-/* header */
-header{background:var(--night);color:#fff}
-.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px}
-.logo{display:flex;gap:9px;align-items:center;font-weight:700;font-size:21px;margin-right:auto}
-.roles{display:flex;background:#24102a;border-radius:10px;padding:4px}
-.roles a{color:#e7d9eb;text-decoration:none;min-height:40px;padding:8px 14px;border-radius:7px;font-weight:500}
-.roles a[aria-current]{background:#fff;color:#1f1323}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.tabs a{flex:none;color:#e0cfe5;text-decoration:none;padding:11px 12px;border-bottom:3px solid transparent}
-nav.tabs a:hover{color:#fff}nav.tabs a[aria-current]{color:#fff;border-color:var(--lit);font-weight:700}
-/* street */
-.night{background:var(--night);color:#fff;padding-top:26px}
-.night .mute{color:#d7c5dc}
-.scroll{overflow-x:auto}
-.street{display:flex;align-items:flex-end;gap:14px;min-width:940px;padding-top:22px}
-.street a{color:#fff;text-decoration:none;display:block}
-.street svg{display:block;width:100%;height:auto;overflow:visible}
-.street a:hover .wall{fill:#7d4a8c}
-.pave{background:#24102a}.tags{display:flex;gap:14px;min-width:940px;padding-block:10px 16px;font-size:13px;line-height:1.3}
-.tags span{display:block;color:#d7c5dc}
-.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.facts a{padding:18px 16px 18px 0;text-decoration:none;color:var(--ink)}.facts a:hover b{text-decoration:underline}
-.facts b{display:block;font-size:27px;line-height:1.15;letter-spacing:-.02em}
-.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:15px}.key span{display:inline-flex;align-items:center}.key i{flex:none;width:13px;height:17px;margin-right:8px;text-align:center;font:700 12px/17px sans-serif}
-.k1{background:var(--lit)}.k2{background:#ff8573;color:#35193d}.k3{border:1.5px solid #c3a7cb}
-/* layout */
-main section{padding-top:32px}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list>li{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
-.list>li>div{flex:1}
-.panel{background:var(--panel);border-radius:12px;padding:20px}
-.tag{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:500;background:var(--panel);white-space:nowrap}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:var(--panel);color:var(--bar)}
+.chip.red{background:var(--redbg);color:var(--red)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+/* side menu */
+aside{background:var(--night);color:#fff}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.roles{display:flex;background:#1a0a20;border-radius:12px;padding:4px}
+.roles a{flex:1;text-align:center;color:#dccbe1;text-decoration:none;min-height:40px;padding:8px 6px;border-radius:9px;font-weight:500;font-size:15px}
+.roles a:hover{color:#fff}.roles a[aria-current]{background:#fff;color:#22132a}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:12px;flex:none;color:#dccbe1;text-decoration:none;min-height:44px;padding:8px 12px;border-radius:10px;font-weight:500}
+.tabs a:hover{background:#3a1d43;color:#fff}.tabs a[aria-current]{background:#4b2856;color:#fff}.tabs a[aria-current] .ic{color:var(--lit)}
+.tabs em{font-style:normal;margin-left:auto;background:var(--lit);color:#22132a;border-radius:20px;font-size:13px;font-weight:700;min-width:24px;padding:1px 7px;text-align:center}
+.guide{background:var(--lit);color:#22132a}
+.guide p{line-height:1.4}.guide button{min-height:44px;border-radius:10px;padding:8px 14px;border:0;background:#28112f;color:#fff;font-weight:700}
+.guide .quiet{background:none;color:#22132a;font-weight:500;padding-inline:8px}.guide :focus-visible{outline-color:#28112f}
+.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{height:5px;flex:1;border-radius:3px;background:#22132a38}.dots i.on{background:#22132a}
+@media(min-width:1000px){.app{display:grid;grid-template-columns:252px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px;padding:24px 16px 16px}
+.logo{padding-inline:8px}.tabs{flex-direction:column}.guide{margin-top:auto;border-radius:14px;padding:16px}.guide p{margin-bottom:12px}.guide .row{flex-wrap:nowrap}.guide button{padding-inline:12px;white-space:nowrap}.guide .quiet{padding-inline:8px}}
+@media(max-width:999px){body{padding-bottom:104px}aside{padding:14px clamp(16px,3vw,40px) 8px;display:grid;grid-template-columns:auto minmax(0,320px);justify-content:space-between;gap:10px 20px;align-items:center}
+.tabs{grid-column:1/-1;overflow-x:auto;scrollbar-width:none}.tabs a{gap:8px}
+.guide{position:fixed;inset:auto 0 0;z-index:5;padding:10px clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.guide p{flex:1 1 220px}.dots{display:none}}
+/* evening scenes */
+.scene{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#28112f,#47204f 48%,#7d3a5c 76%,#c4694f)}
+.scene>*{position:relative}.scene .mute{color:#e6d5e9}
+.sky{position:absolute!important;inset:0;pointer-events:none}
+.sky>*{position:absolute}.stars{left:45%;top:0;width:55%;height:55%;opacity:.6}
+.moon{right:7%;top:26px;width:76px}
+.cloud{width:210px;left:0;opacity:.1}.track{inset:0}
+.far{left:0;bottom:0;width:100%;min-width:1100px;height:130px}
+.dash .far{bottom:116px;height:230px}
+.dash{padding-top:34px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px}.key span{display:inline-flex;align-items:center}.key i{flex:none;width:14px;height:18px;margin-right:8px;text-align:center;font:700 13px/18px sans-serif}
+.k1{background:var(--lit)}.k2{background:#fff;color:#b3261e}.k3{border:1.5px solid #d9c3df;background:#28112f}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#7d5a88 transparent}
+.street,.tags{display:flex;gap:14px;min-width:900px}.street{align-items:flex-end;padding-top:30px}
+.street a{display:block;color:#fff}.bld{display:block;width:100%;height:auto;overflow:visible}
+.pave{background:#1d0b23;min-width:932px;padding-bottom:58px}.tags{padding-block:12px;font-size:13px;line-height:1.35}.tags span{display:block;color:#dccbe1}
+.road{position:absolute!important;left:0;right:0;bottom:0;height:56px;background:#150719;pointer-events:none}
+.road::before{content:"";position:absolute;inset:14px 0 auto;height:2px;background:repeating-linear-gradient(90deg,#8d6d96 0 26px,#0000 26px 56px)}
+.car{position:absolute;inset:-8px 0 auto}.car svg{width:62px;display:block}
+.head .in{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;min-height:172px}
+.head.has .in{min-height:256px}.head.has .moon{right:44%}.head .txt{padding-block:34px 58px;max-width:640px}.head .txt p{margin-top:10px}
+.art{display:flex;align-items:flex-end;gap:16px;flex:none;padding-bottom:28px}.art .bld{width:auto}
+.head+.in{margin-top:-28px;position:relative}
+/* cards */
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--shade);border:1px solid light-dark(#fff0,#3b2d41)}
+.grid{display:grid;gap:20px}.grid+.grid,.card+.grid,.grid+.card,.card+.card{margin-top:20px}.grid>*{margin-top:0!important}
+.kpis{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:14px;margin-top:-30px;position:relative}
+.kpis a{color:var(--ink);text-decoration:none;padding:18px}.kpis b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.03em;margin-top:12px}
+.kpis .first{display:flex;gap:18px;align-items:center}.kpis .first b{margin:0;font-size:clamp(28px,3vw,36px)}
+.ring{width:84px;flex:none}.ring circle{fill:none;stroke-width:9}.ring text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.list{list-style:none;margin:0;padding:0}
+.list>li{display:flex;gap:12px 14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.list>li:first-child{border:0;padding-top:0}.list>li:last-child{padding-bottom:0}
+.list>li>div:not(.chip){flex:1}
+.tag{display:inline-block;border-radius:7px;padding:2px 9px;font-size:14px;font-weight:500;background:var(--panel);white-space:nowrap}
 .tag.red{background:var(--redbg);color:var(--red)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}
 table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;color:var(--mute);font-size:14px}
-th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-.num{white-space:nowrap}
-tfoot td{font-weight:700;border-bottom:0}
-.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;height:210px;border-bottom:1px solid var(--line)}
-.chart div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:500}
-.chart i{display:block;background:var(--bar);border-radius:4px 4px 0 0;margin:4px auto 0;width:min(100%,44px)}
-.chart div:hover i{opacity:.75}
-.mon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;text-align:center;font-size:14px;color:var(--mute);padding-top:6px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
-.col{background:var(--panel);border-radius:12px;padding:14px;display:grid;gap:10px}
-.job{display:grid;gap:5px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px;width:100%}.job:hover{border-color:var(--ink)}
-label{display:block;font-weight:500;margin-bottom:5px}
-.f{margin-bottom:16px}
-input:not([type=file]):not([type=radio]),select,textarea{width:100%;min-height:44px;font-size:16px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg)}
-textarea{min-height:110px;resize:vertical;line-height:1.5}
-.pic{width:100%;max-width:300px;border-radius:9px;display:block}
-.big{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.time{list-style:none;margin:0;padding:0}.time li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none;font-size:13px}.steps li{flex:1;border-top:4px solid var(--line);padding-top:5px;color:var(--mute)}.steps li.on{border-color:var(--bar);color:var(--ink)}
+th,td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}tbody:last-child tr:last-child td{border-bottom:0}
+.num{white-space:nowrap}tfoot td{font-weight:700;border-bottom:0}
+.who{display:inline-flex;align-items:center;gap:10px}.av{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;font-size:13px;font-weight:700;color:#fff}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:170px;border-bottom:1px solid var(--line)}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:500;font-size:15px}
+.chart i{display:block;background:var(--bar2);border-radius:6px 6px 0 0;margin:5px auto 0;width:min(100%,40px);transform-origin:bottom}.chart div:last-child i{background:var(--bar)}.chart div:hover i{background:var(--bar)}
+.mon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;text-align:center;font-size:14px;color:var(--mute);padding-top:6px}
+.meter{height:9px;border-radius:5px;background:var(--panel);overflow:hidden}.meter i{display:block;height:100%;border-radius:5px;background:var(--bar);transform-origin:left}
+.homes{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.home{padding:0;overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column}
+.home .pic1{height:190px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;background:linear-gradient(#35193d,#7d3a5c 75%,#c4694f)}
+.home .pic1::after{content:"";position:absolute;inset:auto 0 0;height:7px;background:#1d0b23}.home .bld{width:auto;margin-bottom:6px}
+.home .bd{padding:18px;display:grid;gap:9px;flex:1;align-content:start}
+.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.col{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:10px;box-shadow:var(--shade)}.col h2{margin:2px 2px 4px;font-size:17px;display:flex;justify-content:space-between}
+.job{display:grid;gap:7px;text-align:left;background:var(--panel);border:1px solid transparent;border-radius:12px;padding:13px;width:100%}.job:hover{border-color:var(--bar)}
+.job img{width:100%;height:92px;object-fit:cover;border-radius:8px}
+label{display:block;font-weight:500;margin-bottom:5px}.f{margin-bottom:16px}
+input:not([type=file]):not([type=radio]),select,textarea{width:100%;min-height:44px;font-size:16px;padding:9px 12px;border:1px solid light-dark(#8d7d91,#8d7d91);border-radius:10px;background:var(--card)}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+.pic{width:100%;max-width:320px;border-radius:12px;display:block}
+.big{font-size:clamp(36px,5vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.time{list-style:none;margin:0;padding:0}.time li{position:relative;padding:0 0 16px 24px;line-height:1.4}.time li:last-child{padding-bottom:0}
+.time li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--bar)}
+.time li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:-1px;width:1px;background:var(--line)}.time .small{display:block}
+.steps{display:flex;gap:5px;margin:12px 0 0;padding:0;list-style:none;font-size:13px}.steps li{flex:1;border-top:5px solid var(--line);padding-top:6px;color:var(--mute)}.steps li.on{border-color:var(--bar);color:var(--ink)}
 .letter{white-space:pre-line}
-dialog{border:0;border-radius:14px;padding:0;width:min(620px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#1d0c22b8}dialog>div{padding:22px}
-.guide{position:fixed;inset:auto 0 0;background:var(--lit);color:#1f1323;z-index:5}
-.guide .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}.guide p{flex:1 1 240px;line-height:1.35}
-.guide button{min-height:44px;border-radius:8px;padding:8px 15px;border:0;background:#35193d;color:#fff;font-weight:700}.guide .quiet{background:none;color:#1f1323;font-weight:500;padding-inline:6px}
-.guide :focus-visible{outline-color:#35193d}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1f1323;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 0 0 1px #6b5172}
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:88vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1a0a20c4}dialog>div{padding:24px}
+#toast{position:fixed;right:24px;top:24px;background:#22132a;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px);box-shadow:0 0 0 1px #7d5a88,0 14px 30px -10px #000a}
 #toast button{min-height:40px;background:none;border:0;color:var(--lit);font-weight:700}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts a{padding-block:12px}}
-@media(max-width:600px){body{padding-bottom:160px}#toast{bottom:150px}.board{grid-template-columns:minmax(0,1fr)}.roles{width:100%}.roles a{flex:1;text-align:center}
-.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute)}}
-@media(prefers-reduced-motion:no-preference){.btn,.job{transition:border-color .15s,background .15s}}
+footer{padding-block:40px 28px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis .first{grid-column:1/-1}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.two,.half{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{padding-bottom:150px}aside{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr)}.card{padding:18px}
+.stars{display:none}.head.has .in{min-height:0}.moon,.head.has .moon{width:48px;top:14px;right:16px}.dash h1,.head .txt{padding-right:44px}.head .in{display:block;min-height:0}.head .txt{padding-block:26px 48px}.head.has .txt{padding-bottom:16px}.art{padding-bottom:28px;justify-content:center}
+#toast{left:16px;right:16px;top:16px;justify-content:space-between}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0 4px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute)}}
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+.btn,.job,.tabs a,.roles a{transition:background .15s,border-color .15s,color .15s}
+a.card,.job{transition:transform .22s ease,box-shadow .22s ease,border-color .15s}a.card:hover,.job:hover{transform:translateY(-4px)}
+.street a .bld,.home .bld{transition:transform .25s ease;transform-origin:bottom}.street a:hover .bld,.home:hover .bld{transform:scale(1.045)}
+.track{animation:drift 90s linear infinite;animation-delay:var(--t)}.track.b{animation-duration:130s;animation-delay:calc(var(--t) - 70s)}
+.car{animation:drive 19s linear infinite;animation-delay:var(--t)}
+.tw{animation:tw 4s ease-in-out infinite alternate}.tw.b{animation-delay:-2s}
+.smoke{animation:smoke 5s ease-out infinite;animation-delay:var(--t);transform-box:fill-box}
+.enter .card,.enter .col{animation:rise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--d,0)*55ms)}
+.enter .wl{animation:light .35s both;animation-delay:calc(var(--i)*28ms + .15s)}
+.enter .chart i{animation:growy .7s cubic-bezier(.2,.8,.3,1) both .25s}.enter .meter i{animation:growx .8s cubic-bezier(.2,.8,.3,1) both .25s}
+.enter .arc{animation:arc 1s cubic-bezier(.3,.7,.3,1) both .15s}
+#toast{animation:slide .3s ease-out}dialog[open]{animation:pop .22s ease-out}
+.still *{animation-play-state:paused!important}}
+@keyframes drift{from{transform:translateX(-22%)}to{transform:translateX(104%)}}
+@keyframes drive{0%{transform:translateX(-12%)}62%,to{transform:translateX(104%)}}
+@keyframes tw{from{opacity:.75}to{opacity:.25}}
+@keyframes smoke{from{transform:translateY(0) scale(.6);opacity:.4}to{transform:translate(9px,-24px) scale(1.7);opacity:0}}
+@keyframes rise{from{transform:translateY(22px)}}@keyframes light{from{opacity:0}}
+@keyframes growy{from{transform:scaleY(0)}}@keyframes growx{from{transform:scaleX(0)}}
+@keyframes arc{from{stroke-dashoffset:207}}@keyframes slide{from{transform:translateY(-16px)}}@keyframes pop{from{transform:translateY(14px) scale(.98)}}
 </style>
 </head>
 <body>
-<header><div class="in">
- <div class="top"><div class="logo"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v6H1z" fill="#ffb61f"/><path d="M4 10h18v18H4z" fill="#fff"/><circle cx="18" cy="19" r="1.6" fill="#35193d"/></svg>Lintel</div>
- <div class="roles" id="roles" role="navigation" aria-label="View as"></div></div>
- <nav class="tabs" id="tabs" aria-label="Pages"></nav></div></header>
+<div class="app">
+<aside>
+ <div class="logo"><svg width="28" height="30" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1h24v6H1z" fill="#ffb61f"/><path d="M4 10h18v18H4z" fill="#fff"/><circle cx="18" cy="19" r="1.6" fill="#35193d"/></svg>Lintel</div>
+ <div class="roles" id="roles" role="navigation" aria-label="View as"></div>
+ <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+ <div class="guide" id="guide" role="region" aria-label="Guided story"></div>
+</aside>
+<div>
 <main id="main"></main>
-<footer class="in small mute" style="padding-top:44px"><div class="row between"><p>Demo with made-up people, homes and figures. The demo date is 10 December 2026. No real payments or messages are sent.</p><button class="btn" data-act="reset">Restart demo</button></div></footer>
-<div class="guide" id="guide" role="region" aria-label="Guided story"></div>
+<footer class="in small mute"><div class="row between"><p style="flex:1 1 300px">Demo with made-up people, homes and figures. The demo date is 10 December 2026. No real payments or messages are sent.</p><span class="row"><button class="btn" data-act="still" id="still">Pause motion</button><button class="btn" data-act="reset">Restart demo</button></span></div></footer>
+</div>
+</div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>{
@@ -164,58 +222,76 @@ const draft=o=>{const us=ofOwner(o),st=statement(o),od=overdue(us),vac=us.filter
  const jt=j=>`- ${j.t} at ${place(U[j.u])}: `+(j.s===3?`done, ${usd(j.cost)}`:j.s===2?`booked with ${j.ven}, ${usd(j.cost)}`:j.s===1?`${usd(j.cost)} quote waiting for your approval`:'getting a quote');
  return `Hello ${o==='dana'?'Dana':o==='ruiz'?'Elena':'all'},\n\nHere is your December update.\n\nWe have collected ${usd(sum(st,x=>x.rent))} in rent. After our fee and repairs, your balance is ${usd(sum(st,x=>x.net))}.\n${od.length?`${pl(od.length,'home')} still ${od.length>1?'owe':'owes'} rent, ${usd(sum(od,u=>u.rent))} in total. We are following up.`:'Every occupied home has paid.'}\n${vac.length?`${pl(vac.length,'home')} ${vac.length>1?'are':'is'} vacant.`:'No homes are vacant.'}${js.length?`\n\nRepairs this month:\n${js.map(jt).join('\n')}`:''}${e.length?`\n\n${pl(e.length,'lease')} ${e.length>1?'end':'ends'} within 60 days. We will handle renewals.`:''}\n\nSam Porter, property manager`};
 
-/* ---------- drawing the street ---------- */
+/* ---------- drawings ---------- */
+const P={dash:'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z',build:'M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4',cash:'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 12h.01M18 12h.01',tool:'M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-3-3z',lease:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',mail:'M3 6h18v13H3zM3 7l9 7 9-7',home:'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',key:'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12l8-8M16 7l3 3',Plumbing:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11',Heating:'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-6 1-10',Electrical:'M13 3L5 14h6l-1 7 8-11h-6z',Appliance:'M5 3h14v18H5zM5 8h14M12 11a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M8 5.500h2',Other:'M14 4l6 6-3 3-6-6zM12 9L4 17l3 3 8-8'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.Other}"/></svg>`,chip=(n,c='')=>`<div class="chip ${c}">${ic(n)}</div>`;
+const tint=['#7a3f8a','#a04b5c','#4d5a9b','#94602a','#3c7265'],av=n=>`<span class="av" aria-hidden="true" style="background:${tint[(n.charCodeAt(0)+n.length)%5]}">${esc(n.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+const who=n=>`<span class="who">${av(n)}${esc(n)}</span>`;
+const walls={ald1:'#97506a',ald2:'#62508f',mar:'#87528f',fen:'#5f4585',qua1:'#a35d62',har:'#7a4783',qua2:'#97506a',lin:'#62508f'};
 const bw=p=>p.c*34+(p.c===1?48:26);
-const building=p=>{const w=bw(p),fh=40,h=p.r*fh+34,roof=p.c<3||p.id==='lin'?32:10,us=units.filter(u=>u.p===p),x0=(w-p.c*34)/2;
+/* height: fixed pixel height for art; mark: key of one home to point at */
+const building=(p,scale,mark)=>{const w=bw(p),fh=40,h=p.r*fh+34,gable=p.c<3||p.id==='lin',roof=gable?32:14,us=units.filter(u=>u.p===p),x0=(w-p.c*34)/2,g=roof+h;
  const win=us.map((u,i)=>{const x=x0+(i%p.c)*34+7,y=roof+12+(p.r-u.floor)*fh,s=!u.who?0:isPaid(u)?1:2;
-  return `<g><title>${esc(place(u))}: ${s?esc(u.who)+(s===1?', paid':', overdue'):'vacant'}</title><rect x="${x}" y="${y}" width="20" height="25" fill="${['#2b1332','#ffb61f','#ff8573'][s]}" ${s?'':'stroke="#c3a7cb" stroke-width="1.5"'}/>${s===2?`<text x="${x+10}" y="${y+19}" text-anchor="middle" font-size="18" font-weight="700" fill="#35193d">!</text>`:s?`<path d="M${x+10} ${y}v25M${x} ${y+11}h20" stroke="#8a4d12" stroke-width="1.5"/>`:''}</g>`}).join('');
- return `<svg viewBox="0 0 ${w} ${h+roof}" aria-hidden="true">${roof>12?`<path d="M${w-24} 4h11v24h-11z" fill="#4d2a58"/><path d="M-4 ${roof}L${w/2} 0L${w+4} ${roof}z" fill="#8d5a9b"/>`:`<path d="M-3 0h${w+6}v${roof}h-${w+6}z" fill="#8d5a9b"/>`}<path class="wall" d="M0 ${roof}h${w}v${h}H0z" fill="#6a3b78"/><path d="M${w-7} ${roof}h7v${h}h-7z" fill="#532c60"/>${win}<path d="M${w/2-8} ${roof+h-27}h16v27h-16z" fill="#24102a"/><circle cx="${w/2+4}" cy="${roof+h-12}" r="1.5" fill="#ffb61f"/></svg>`};
+  return `<g><title>${esc(place(u))}: ${s?esc(u.who)+(s===1?', paid':', overdue'):'vacant'}</title><path d="M${x-2} ${y+25}h24v3h-24z" fill="#fff" opacity=".28"/><rect x="${x}" y="${y}" width="20" height="25" fill="#28112f" ${s?'':'stroke="#d9c3df" stroke-width="1.5"'}/>${s?`<g class="wl" style="--i:${i}"><rect x="${x}" y="${y}" width="20" height="25" fill="${s===1?'#ffb61f':'#fff'}"/>${s===1?`<path d="M${x} ${y}h20v7q-10 5-20 0z" fill="#ffd778"/><path d="M${x+10} ${y}v25M${x} ${y+12}h20" stroke="#8a4d12" stroke-width="1.500"/>`:`<text x="${x+10}" y="${y+19}" text-anchor="middle" font-size="18" font-weight="700" fill="#b3261e">!</text>`}</g>`:''}${u.k===mark?`<rect x="${x-5}" y="${y-5}" width="30" height="36" rx="3" fill="none" stroke="#fff" stroke-width="2.500"/>`:''}</g>`}).join('');
+ const top=gable?`<g class="smoke" fill="#e9dbec"><circle cx="${w-18}" cy="0" r="5"/></g><path d="M${w-24} 4h12v24h-12z" fill="#40204a"/><path d="M-5 ${roof}L${w/2} 0L${w+5} ${roof}z" fill="#4b2856"/><path d="M-5 ${roof}L${w/2} 0L${w/2+4} 4L6 ${roof}z" fill="#b98cc3"/>`
+  :`${p.c>3?`<path d="M${w-52} -16h26v16h-26z" fill="#40204a"/><path d="M${w-55} -18h32v4h-32z" fill="#6b4576"/>`:`<path d="M26 -20v20M20 -14h12M22 -8h8" stroke="#b98cc3" stroke-width="2"/>`}<path d="M-4 0h${w+8}v${roof}h-${w+8}z" fill="#4b2856"/><path d="M-4 0h${w+8}v3h-${w+8}z" fill="#b98cc3"/>`;
+ return `<svg class="bld" viewBox="0 0 ${w} ${g}" ${scale?`style="height:${g*scale}px"`:''} aria-hidden="true">${top}<path d="M0 ${roof}h${w}v${h}H0z" fill="${walls[p.id]}"/><path d="M0 ${roof}h5v${h}H0z" fill="#fff" opacity=".16"/><path d="M${w-9} ${roof}h9v${h}h-9z" fill="#28112f" opacity=".35"/><path d="M0 ${roof}h${w}v6H0z" fill="#28112f" opacity=".28"/>${win}<path d="M${w/2-13} ${g-32}h26v5h-26z" fill="#ffb61f"/><path d="M${w/2-9} ${g-27}h18v27h-18z" fill="#28112f"/><circle cx="${w/2+5}" cy="${g-12}" r="1.600" fill="#ffb61f"/>
+ <path d="M4 ${g}v-12" stroke="#2a1a22" stroke-width="3"/><path d="M4 ${g-32}c9 0 13 7 11 13s-7 9-11 9-9-3-11-9 2-13 11-13" fill="#2f5c50"/><path d="M4 ${g-32}c-7 0-12 6-11 12 5-1 10-5 11-12" fill="#4c8370"/></svg>`};
+const far=(col,max,k)=>{let d='M0 200',x=0;for(let i=0;x<1400;i++){const z=Math.abs(Math.sin(i*k*12.9898)*43758.5453)%1,y=Math.abs(Math.sin(i*k*78.233)*9631.13)%1,w=30+Math.round(y*44);d+=`V${Math.round(200-max*(.3+.7*z))}h${w}`;x+=w}return `<svg class="far" viewBox="0 0 1400 200" preserveAspectRatio="xMidYMax slice"><path fill="${col}" d="${d}V200z"/></svg>`};
+const cloud='<svg class="cloud" viewBox="0 0 210 60"><path fill="#fff" d="M20 56a18 18 0 0 1 4-35 30 30 0 0 1 55-8 24 24 0 0 1 40 8 21 21 0 0 1 33 9 14 14 0 0 1 28 26z"/></svg>';
+const stars=[1,0].map(o=>`<svg class="stars tw ${o?'':'b'}" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>`.replace('></svg>','>')+Array.from({length:22},(_,i)=>`<path d="M${(i*41+o*23)%100} ${(i*29+o*13)%88}h.01" stroke="#fff" stroke-width="${i%3?1.6:2.6}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')+'</svg>').join('');
+const sky=()=>`<div class="sky" aria-hidden="true">${stars}<svg class="moon" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#ffe3a6"/><circle cx="30" cy="32" r="6" fill="#f3cd84"/><circle cx="50" cy="48" r="9" fill="#f3cd84"/><circle cx="48" cy="24" r="4" fill="#f3cd84"/></svg><div class="track" style="top:22px">${cloud}</div><div class="track b" style="top:92px">${cloud}</div>${far('#6a3259',150,11)}${far('#45204d',96,17)}</div>`;
+const car='<div class="car" aria-hidden="true"><svg viewBox="0 0 62 26"><path d="M58 13l4 6-4 1z" fill="#ffe3a6"/><path d="M3 20v-7l8-2 7-8h20l9 8 11 2v7z" fill="#ffb61f"/><path d="M15 11l5-6h8v6zM31 5h6l6 6H31z" fill="#28112f"/><circle cx="15" cy="20" r="5.500" fill="#0d0410"/><circle cx="46" cy="20" r="5.500" fill="#0d0410"/><circle cx="15" cy="20" r="2" fill="#cbb6d1"/><circle cx="46" cy="20" r="2" fill="#cbb6d1"/></svg></div>';
+const cnt=(n,m='')=>`<span data-n="${Math.round(n)}" data-m="${m}">${m?usd(n):n}</span>`;
 
 /* ---------- pages ---------- */
-const jobRow=j=>`<li><div><h3>${esc(j.t)}</h3><p class="small mute">${esc(place(U[j.u]))}, reported ${esc(j.on)}</p></div>${urgTag(j)}<button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`;
-const trows=a=>a.map(u=>`<tr><td data-l="Home">${esc(place(u))}</td><td data-l="Tenant">${esc(u.who||'None')}</td><td data-l="Rent" class="num">${usd(u.rent)}</td><td data-l="December">${payTag(u)}</td><td data-l="Action">${u.who&&!isPaid(u)?`<span class="row"><button class="btn" data-act="paid" data-k="${u.k}">Record payment</button>${S.remind[u.k]?'<span class="small mute">Reminder sent</span>':`<button class="btn" data-act="remind" data-k="${u.k}">Send reminder</button>`}</span>`:'<span class="mute small">Nothing to do</span>'}</td></tr>`).join('')||'<tr><td colspan="5">No homes match. Try another name or filter.</td></tr>';
+const jobRow=j=>`<li>${chip(j.c,j.urg?'red':'')}<div><h3>${esc(j.t)}</h3><p class="small mute">${esc(place(U[j.u]))}, reported ${esc(j.on)}</p></div>${urgTag(j)}<button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`;
+const trows=a=>a.map(u=>`<tr><td data-l="Home">${esc(place(u))}</td><td data-l="Tenant">${u.who?who(u.who):'<span class="mute">None</span>'}</td><td data-l="Rent" class="num">${usd(u.rent)}</td><td data-l="December">${payTag(u)}</td><td data-l="Action">${u.who&&!isPaid(u)?`<span class="row"><button class="btn" data-act="paid" data-k="${u.k}">Record payment</button>${S.remind[u.k]?'<span class="small mute">Reminder sent</span>':`<button class="btn" data-act="remind" data-k="${u.k}">Send reminder</button>`}</span>`:'<span class="mute small">Nothing to do</span>'}</td></tr>`).join('')||'<tr><td colspan="5">No homes match. Try another name or filter.</td></tr>';
 const table=a=>`<table class="stack"><thead><tr><th>Home<th>Tenant<th>Rent<th>December<th>Action</tr></thead><tbody id="tb">${trows(a)}</tbody></table>`;
 const rentList=()=>units.filter(u=>(ui.rent==='all'||(ui.rent==='late'?u.who&&!isPaid(u):ui.rent==='paid'?isPaid(u):!u.who))&&(place(u)+' '+(u.who||'')).toLowerCase().includes(ui.q.toLowerCase()));
-const head=(t,s)=>`<section><h1 tabindex="-1">${t}</h1>${s?`<p class="mute" style="margin-top:8px">${s}</p>`:''}</section>`;
-const feed=e=>`<li><span class="mute small">${esc(e.d)}</span><span>${esc(e.t)}</span></li>`;
+const page=(t,s,body,art)=>`<div class="scene head ${art?'has':''}">${sky()}<div class="in"><div class="txt"><h1 tabindex="-1">${t}</h1><p class="mute">${s}</p></div>${art?`<div class="art">${art}</div>`:''}</div></div><div class="in">${body}</div>`;
+const feed=e=>`<li><span class="mute small">${esc(e.d)}</span>${esc(e.t)}</li>`;
+const meter=p=>`<div class="meter"><i style="width:${p}%"></i></div>`;
 
 const pages={
-dashboard(){const b=billed(),got=sum(b.filter(isPaid),u=>u.rent),all=sum(b,u=>u.rent),od=overdue(),v=units.length-b.length,oj=openJobs(),e=ending();
- const pct=[['Jul',97],['Aug',96],['Sep',98],['Oct',95],['Nov',97],['Dec',Math.floor(got/all*100)]];
- const todo=[...oj.filter(j=>j.s===0).sort((a,b)=>b.urg-a.urg||b.id-a.id).map(jobRow),...oj.filter(j=>j.s===1).map(j=>`<li><div><h3>Waiting for owner: ${esc(j.t)}</h3><p class="small mute">${usd(j.cost)} quote for ${esc(owners[U[j.u].p.o].n)}</p></div><button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`),
- od.length?`<li><div><h3>${pl(od.length,'home')} overdue on rent</h3><p class="small mute">${usd(sum(od,u=>u.rent))} still to collect</p></div><a class="btn" href="#rent">Chase rent</a></li>`:'',
- Object.keys(S.updates).length<4?`<li><div><h3>December owner updates are drafted</h3><p class="small mute">${4-Object.keys(S.updates).length} left to check and send</p></div><a class="btn" href="#owner-updates">Review</a></li>`:''].join('');
- return `<div class="night"><div class="in"><h1 tabindex="-1">${b.length-od.length} of ${b.length} tenants have paid December rent</h1>
+dashboard(){const b=billed(),got=sum(b.filter(isPaid),u=>u.rent),all=sum(b,u=>u.rent),od=overdue(),v=units.length-b.length,oj=openJobs(),e=ending(),now=Math.floor(got/all*100),left=4-Object.keys(S.updates).length;
+ const pct=[['Jul',97],['Aug',96],['Sep',98],['Oct',95],['Nov',97],['Dec',now]];
+ const todo=[...oj.filter(j=>j.s===0).sort((a,b)=>b.urg-a.urg||b.id-a.id).map(jobRow),...oj.filter(j=>j.s===1).map(j=>`<li>${chip(j.c,'warn')}<div><h3>Waiting for owner: ${esc(j.t)}</h3><p class="small mute">${usd(j.cost)} quote for ${esc(owners[U[j.u].p.o].n)}</p></div><button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`),
+ od.length?`<li>${chip('cash','red')}<div><h3>${pl(od.length,'home')} overdue on rent</h3><p class="small mute">${usd(sum(od,u=>u.rent))} still to collect</p></div><a class="btn" href="#rent">Chase rent</a></li>`:'',
+ left?`<li>${chip('mail')}<div><h3>December owner updates are drafted</h3><p class="small mute">${left} left to check and send</p></div><a class="btn" href="#owner-updates">Review</a></li>`:''].join('');
+ return `<div class="scene dash">${sky()}<div class="in"><h1 tabindex="-1">${b.length-od.length} of ${b.length} tenants have paid December rent</h1>
  <div class="key"><span><i class="k1"></i>Paid ${b.length-od.length}</span><span><i class="k2">!</i>Overdue ${od.length}</span><span><i class="k3"></i>Vacant ${v}</span><span class="mute">Each window is one home. Select a building to open it.</span></div></div>
  <div class="scroll" tabindex="0" role="region" aria-label="Your buildings"><div class="in"><div class="street">${props.map(p=>`<a href="#property-${p.id}" style="flex:${bw(p)} 1 0" aria-label="${p.n}">${building(p)}</a>`).join('')}</div></div>
- <div class="pave" style="min-width:972px"><div class="in"><div class="tags">${props.map(p=>{const n=oj.filter(j=>U[j.u].p===p).length;return `<div style="flex:${bw(p)} 1 0"><b>${p.n}</b><span>${n?pl(n,'open repair'):pl(p.c*p.r,'home')}</span></div>`}).join('')}</div></div></div></div></div>
- <div class="in"><div class="facts">${[['rent',usd(got),'collected of '+usd(all)],['rent',usd(all-got),'overdue'],['repairs',oj.length,'open repairs, '+oj.filter(j=>j.urg).length+' urgent'],['properties',v,'vacant of '+units.length+' homes'],['leases',e.length,'leases ending in 60 days']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span class="small mute">${x[2]}</span></a>`).join('')}</div>
- <section class="two"><div><h2>Needs you today</h2><ul class="list">${todo||'<li>Nothing is waiting. You are up to date.</li>'}</ul></div>
- <div><h2>Share of rent collected</h2><div class="chart">${pct.map(x=>`<div title="${x[0]}: ${x[1]}% collected">${x[1]}%<i style="height:${x[1]*.8}%"></i></div>`).join('')}</div><div class="mon">${pct.map(x=>`<span>${x[0]}</span>`).join('')}</div><p class="small mute" style="margin-top:10px">December is still open.</p></div></section></div>`},
-properties(){return `<div class="in">${head('Properties',`${props.length} buildings and ${units.length} homes for ${Object.keys(owners).length} owners`)}<section><table class="stack"><thead><tr><th>Building<th>Owner<th>Occupied<th>Rent paid<th>Open repairs<th>Details</tr></thead><tbody>${props.map(p=>{const us=units.filter(u=>u.p===p),b=us.filter(u=>u.who);return `<tr><td data-l="Building"><b>${p.n}</b><br><span class="small mute">${p.t}</span></td><td data-l="Owner">${owners[p.o].n}</td><td data-l="Occupied">${b.length} of ${us.length}</td><td data-l="Rent paid">${b.filter(isPaid).length} of ${b.length}</td><td data-l="Open repairs">${openJobs().filter(j=>U[j.u].p===p).length}</td><td data-l="Details"><a class="btn" href="#property-${p.id}" aria-label="Open ${p.n}">Open</a></td></tr>`}).join('')}</tbody></table></section></div>`},
+ <div class="pave"><div class="in"><div class="tags">${props.map(p=>{const n=oj.filter(j=>U[j.u].p===p).length;return `<div style="flex:${bw(p)} 1 0"><b>${p.n}</b><span>${n?pl(n,'open repair'):pl(p.c*p.r,'home')}</span></div>`}).join('')}</div></div></div></div><div class="road">${car}</div></div>
+ <div class="in"><div class="grid kpis"><a class="card first" href="#rent"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="33" stroke="var(--panel)"/><circle class="arc" cx="42" cy="42" r="33" stroke="var(--bar)" stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="${207*(1-got/all)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle">${now}%</text></svg><div><b>${cnt(got,'$')}</b><span class="small mute">collected of ${usd(all)}</span></div></a>
+ ${[['rent','cash',cnt(all-got,'$'),'overdue','red'],['repairs','tool',cnt(oj.length),'open repairs, '+oj.filter(j=>j.urg).length+' urgent'],['properties','key',cnt(v),'vacant of '+units.length+' homes'],['leases','lease',cnt(e.length),'leases end in 60 days']].map(x=>`<a class="card" href="#${x[0]}">${chip(x[1],x[4]&&od.length?x[4]:'')}<b>${x[2]}</b><span class="small mute">${x[3]}</span></a>`).join('')}</div>
+ <div class="grid two"><div class="card"><h2>Needs you today</h2><ul class="list">${todo||'<li>Nothing is waiting. You are up to date.</li>'}</ul></div>
+ <div class="grid"><div class="card"><h2>Share of rent collected</h2><div class="chart">${pct.map(x=>`<div title="${x[0]}: ${x[1]}% collected">${x[1]}%<i style="height:${x[1]*.8}%"></i></div>`).join('')}</div><div class="mon">${pct.map(x=>`<span>${x[0]}</span>`).join('')}</div><p class="small mute" style="margin-top:10px">December is still open.</p></div>
+ <div class="card" style="margin:0"><h2>Latest activity</h2><ul class="time">${S.ev.slice(0,4).map(feed).join('')}</ul></div></div></div></div>`},
+properties(){return page('Properties',`${props.length} buildings and ${units.length} homes for ${Object.keys(owners).length} owners`,`<div class="grid homes">${props.map(p=>{const us=units.filter(u=>u.p===p),b=us.filter(u=>u.who),pd=b.filter(isPaid).length,n=openJobs().filter(j=>U[j.u].p===p).length;return `<a class="card home" href="#property-${p.id}"><div class="pic1">${building(p,p.r>2?.8:p.r>1?1:1.15)}</div><div class="bd"><div><h2 style="margin:0">${p.n}</h2><p class="small mute">${p.t}, ${owners[p.o].n}</p></div><div><p class="small row between" style="margin-bottom:5px"><span>Rent paid</span><b>${pd} of ${b.length}</b></p>${meter(b.length?pd/b.length*100:0)}</div><div class="row" style="gap:6px"><span class="tag">${us.length===b.length?'Fully let':us.length-b.length+' vacant'}</span>${n?`<span class="tag warn">${pl(n,'open repair')}</span>`:''}</div></div></a>`}).join('')}</div>`)},
 property(id){const p=props.find(x=>x.id===id)||props[2],us=units.filter(u=>u.p===p),js=S.jobs.filter(j=>U[j.u].p===p);
- return `<div class="in">${head(p.n,`${p.t}, owned by ${owners[p.o].n}`)}<section>${table(us)}</section><section><h2>Repairs</h2><ul class="list">${js.map(j=>`<li><div><h3>${esc(j.t)}</h3><p class="small mute">${esc(place(U[j.u]))}</p></div><span class="tag">${stage[j.s]}</span><button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`).join('')||'<li>No repairs this month.</li>'}</ul></section></div>`},
-rent(){const od=overdue();return `<div class="in">${head('December rent',od.length?`${usd(sum(od,u=>u.rent))} is overdue from ${pl(od.length,'home')}`:'Every occupied home has paid')}<section><div class="row" style="margin-bottom:14px"><div style="flex:1 1 220px"><label for="q">Find a tenant or home</label><input id="q" type="search" value="${esc(ui.q)}"></div><div style="flex:0 1 200px"><label for="rf">Show</label><select id="rf">${[['all','All homes'],['late','Overdue'],['paid','Paid'],['vac','Vacant']].map(x=>`<option value="${x[0]}" ${ui.rent===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div></div>${table(rentList())}</section></div>`},
-repairs(){return `<div class="in">${head('Repairs','New requests are sorted by urgency as they arrive. Quotes within the owner’s limit are booked straight away.')}<section class="board">${stage.map((n,i)=>{const a=S.jobs.filter(j=>j.s===i).sort((a,b)=>b.urg-a.urg||b.id-a.id);return `<div class="col"><h2 style="margin:0">${n} <span class="mute">${a.length}</span></h2>${a.map(j=>`<button class="job" data-act="job" data-k="${j.id}"><b>${esc(j.t)}</b><span class="small mute">${esc(place(U[j.u]))}</span><span class="row">${urgTag(j)}${j.cost&&j.s?`<b>${usd(j.cost)}</b>`:''}</span></button>`).join('')||'<p class="mute small">None</p>'}</div>`}).join('')}</section></div>`},
-leases(){const a=units.filter(u=>u.who&&u.end>=NOW).sort((a,b)=>a.end-b.end);return `<div class="in">${head('Leases',`${pl(ending().length,'lease')} end within 60 days`)}<section><table class="stack"><thead><tr><th>Home<th>Tenant<th>Ends<th>Days left<th>Renewal</tr></thead><tbody>${a.map(u=>`<tr><td data-l="Home">${esc(place(u))}</td><td data-l="Tenant">${esc(u.who)}</td><td data-l="Ends">${fmt(u.end)}</td><td data-l="Days left">${days(u.end)<=60?`<span class="tag warn">${days(u.end)}</span>`:days(u.end)}</td><td data-l="Renewal">${S.renew[u.k]?'<span class="tag ok">✓ Offer sent</span>':days(u.end)<=60?`<button class="btn" data-act="renew" data-k="${u.k}">Send renewal offer</button>`:'<span class="small mute">Not yet due</span>'}</td></tr>`).join('')}</tbody></table></section></div>`},
-'owner-updates'(){return `<div class="in">${head('December owner updates','Drafts are written from this month’s rent, repair and lease records. Check, edit and send.')}${Object.keys(owners).map(o=>`<section class="two"><div>${S.updates[o]?`<h2>${owners[o].n} <span class="tag ok">✓ Sent</span></h2><p class="letter panel">${esc(S.updates[o])}</p>`:`<h2><label for="up-${o}" style="margin:0;font-weight:700">${owners[o].n}</label></h2><textarea id="up-${o}" rows="13">${esc(draft(o))}</textarea><p style="margin-top:10px"><button class="btn go" data-act="send" data-k="${o}">Send to ${owners[o].n}</button></p>`}</div><div><h2>Behind this draft</h2><table>${statement(o).map(x=>`<tr><td>${x.p.n}<td class="num">${usd(x.net)}</tr>`).join('')}<tr><td><b>Owner balance</b><td class="num"><b>${usd(sum(statement(o),x=>x.net))}</b></tr></table></div></section>`).join('')}</div>`},
+ return page(p.n,`${p.t}, owned by ${owners[p.o].n}`,`<div class="card">${table(us)}</div><div class="card"><h2>Repairs</h2><ul class="list">${js.map(j=>`<li>${chip(j.c)}<div><h3>${esc(j.t)}</h3><p class="small mute">${esc(place(U[j.u]))}</p></div><span class="tag">${stage[j.s]}</span><button class="btn" data-act="job" data-k="${j.id}">Open</button></li>`).join('')||'<li>No repairs this month.</li>'}</ul></div>`,building(p,p.r>2?.95:1.3))},
+rent(){const b=billed(),od=overdue(),got=sum(b.filter(isPaid),u=>u.rent),all=sum(b,u=>u.rent);return page('December rent',od.length?`${usd(sum(od,u=>u.rent))} is overdue from ${pl(od.length,'home')}`:'Every occupied home has paid',`<div class="card"><div class="row between" style="margin-bottom:12px"><p><b class="big">${cnt(got,'$')}</b> <span class="mute">collected of ${usd(all)}</span></p></div>${meter(got/all*100)}</div><div class="card"><div class="row" style="margin-bottom:14px"><div style="flex:1 1 220px"><label for="q">Find a tenant or home</label><input id="q" type="search" value="${esc(ui.q)}"></div><div style="flex:0 1 200px"><label for="rf">Show</label><select id="rf">${[['all','All homes'],['late','Overdue'],['paid','Paid'],['vac','Vacant']].map(x=>`<option value="${x[0]}" ${ui.rent===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div></div>${table(rentList())}</div>`)},
+repairs(){return page('Repairs','New requests are sorted by urgency as they arrive. Quotes within the owner’s limit are booked straight away.',`<div class="grid board">${stage.map((n,i)=>{const a=S.jobs.filter(j=>j.s===i).sort((a,b)=>b.urg-a.urg||b.id-a.id);return `<div class="col"><h2>${n}<span class="mute">${a.length}</span></h2>${a.map(j=>`<button class="job" data-act="job" data-k="${j.id}">${j.ph?`<img src="${esc(j.ph)}" alt="">`:''}<b>${esc(j.t)}</b><span class="small mute">${esc(place(U[j.u]))}</span>${j.ven&&j.s?`<span class="small mute">${esc(j.ven)}</span>`:''}<span class="row">${urgTag(j).replace('class="tag"','class="tag" style="background:var(--card)"')}${j.cost&&j.s?`<b>${usd(j.cost)}</b>`:''}</span></button>`).join('')||'<p class="mute small" style="padding:2px">None</p>'}</div>`}).join('')}</div>`)},
+leases(){const a=units.filter(u=>u.who&&u.end>=NOW).sort((a,b)=>a.end-b.end);return page('Leases',`${pl(ending().length,'lease')} end within 60 days`,`<div class="card"><table class="stack"><thead><tr><th>Home<th>Tenant<th>Ends<th>Days left<th>Renewal</tr></thead><tbody>${a.map(u=>`<tr><td data-l="Home">${esc(place(u))}</td><td data-l="Tenant">${who(u.who)}</td><td data-l="Ends">${fmt(u.end)}</td><td data-l="Days left">${days(u.end)<=60?`<span class="tag warn">${days(u.end)}</span>`:days(u.end)}</td><td data-l="Renewal">${S.renew[u.k]?'<span class="tag ok">✓ Offer sent</span>':days(u.end)<=60?`<button class="btn" data-act="renew" data-k="${u.k}">Send renewal offer</button>`:'<span class="small mute">Not yet due</span>'}</td></tr>`).join('')}</tbody></table></div>`)},
+'owner-updates'(){return page('December owner updates','Drafts are written from this month’s rent, repair and lease records. Check, edit and send.',Object.keys(owners).map(o=>`<div class="card grid two"><div>${S.updates[o]?`<h2 class="row">${av(owners[o].n)}${owners[o].n} <span class="tag ok">✓ Sent</span></h2><p class="letter">${esc(S.updates[o])}</p>`:`<h2><label for="up-${o}" class="who" style="margin:0;font-weight:700">${av(owners[o].n)}${owners[o].n}</label></h2><textarea id="up-${o}" rows="13">${esc(draft(o))}</textarea><p style="margin-top:12px"><button class="btn go" data-act="send" data-k="${o}">Send to ${owners[o].n}</button></p>`}</div><div><p class="mute">Owner balance</p><p class="big" style="margin-bottom:14px">${cnt(sum(statement(o),x=>x.net),'$')}</p><table><tbody>${statement(o).map(x=>`<tr><td>${x.p.n}<td class="num" style="text-align:right">${usd(x.net)}</tr>`).join('')}</tbody></table></div></div>`).join(''))},
 'tenant-home'(){const u=U['mar-2B'],js=S.jobs.filter(j=>j.u===u.k),p=isPaid(u);
- return `<div class="in">${head('Hello, Priya',place(u))}<section class="two"><div class="panel" style="align-self:start"><h2>December rent</h2><p class="big">${usd(u.rent)}</p>${p?'<p style="margin-top:10px"><span class="tag ok">✓ Paid, thank you</span></p>':`<p style="margin:10px 0 16px"><span class="tag red">! Was due 1 December</span></p><button class="btn go" data-act="pay">Pay ${usd(u.rent)}</button><p class="small mute" style="margin-top:10px">Demo only. No money moves.</p>`}</div>
- <div><h2>Your lease</h2><table><tr><td>Monthly rent<td>${usd(u.rent)}</tr><tr><td>Ends<td>${fmt(u.end)}</tr><tr><td>Manager<td>Sam Porter</tr><tr><td>Emergency line<td>555-0142</tr></table></div></section>
- <section><div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Your repairs</h2><a class="btn ${js.length?'':'go'}" href="#tenant-report">Report a problem</a></div><ul class="list">${js.map(j=>`<li><div><h3>${esc(j.t)}</h3><p class="small mute">${j.s===2?`${esc(j.ven)} will visit on ${vis(j)}`:j.s===3?'This repair is finished':j.s?'We have a quote and are confirming it':'Sam has your request'}</p><ol class="steps">${['Received','Quoted','Booked','Done'].map((n,i)=>`<li class="${i<=j.s?'on':''}">${n}</li>`).join('')}</ol></div></li>`).join('')||'<li>No open repairs. If something breaks, report it here.</li>'}</ul></section></div>`},
-'tenant-report'(){return `<div class="in">${head('Report a problem','Tell us what is wrong. Sam sees it straight away.')}<section class="two"><form id="report"><div class="f"><label for="r-title">What is the problem?</label><input id="r-title" required maxlength="80" placeholder="For example, tap will not turn off"></div><div class="f"><label for="r-desc">What is happening?</label><textarea id="r-desc" required maxlength="600"></textarea></div><div class="f"><label for="r-file">Add a photo (optional)</label><input id="r-file" type="file" accept="image/*" style="max-width:100%;min-height:44px"></div>${S.photo?`<div class="f"><img class="pic" src="${esc(S.photo)}" alt="Photo to send"></div>`:''}<button class="btn go">Send request</button></form>
- <div class="panel" style="align-self:start"><h2>Showing this to someone?</h2><p>Fill the form with a leaking pipe to follow the guided story.</p><p style="margin-top:14px"><button class="btn" data-act="sample">Use the sample leak</button></p></div></section></div>`},
+ return page('Hello, Priya',place(u),`<div class="grid two"><div class="card"><div class="row between" style="align-items:flex-start"><div><h2>December rent</h2><p class="big">${usd(u.rent)}</p></div>${chip('cash',p?'':'red')}</div>${p?'<p style="margin-top:12px"><span class="tag ok">✓ Paid, thank you</span></p>':`<p style="margin:12px 0 18px"><span class="tag red">! Was due 1 December</span></p><button class="btn go" data-act="pay">Pay ${usd(u.rent)}</button><p class="small mute" style="margin-top:10px">Demo only. No money moves.</p>`}</div>
+ <div class="card" style="margin:0"><h2>Your lease</h2><table><tbody><tr><td class="mute">Monthly rent<td>${usd(u.rent)}</tr><tr><td class="mute">Ends<td>${fmt(u.end)}</tr><tr><td class="mute">Manager<td>Sam Porter</tr><tr><td class="mute">Emergency line<td>555-0142</tr></tbody></table></div></div>
+ <div class="card"><div class="row between" style="margin-bottom:16px"><h2 style="margin:0">Your repairs</h2><a class="btn ${js.length?'':'go'}" href="#tenant-report">Report a problem</a></div><ul class="list">${js.map(j=>`<li>${chip(j.c)}<div><h3>${esc(j.t)}</h3><p class="small mute">${j.s===2?`${esc(j.ven)} will visit on ${vis(j)}`:j.s===3?'This repair is finished':j.s?'We have a quote and are confirming it':'Sam has your request'}</p><ol class="steps">${['Received','Quoted','Booked','Done'].map((n,i)=>`<li class="${i<=j.s?'on':''}">${n}</li>`).join('')}</ol></div></li>`).join('')||'<li>No open repairs. If something breaks, report it here.</li>'}</ul></div>`,building(u.p,.95,u.k))},
+'tenant-report'(){return page('Report a problem','Tell us what is wrong. Sam sees it straight away.',`<div class="grid two"><form id="report" class="card"><div class="f"><label for="r-title">What is the problem?</label><input id="r-title" required maxlength="80" placeholder="For example, tap will not turn off"></div><div class="f"><label for="r-desc">What is happening?</label><textarea id="r-desc" required maxlength="600"></textarea></div><div class="f"><label for="r-file">Add a photo (optional)</label><input id="r-file" type="file" accept="image/*" style="max-width:100%;min-height:44px"></div>${S.photo?`<div class="f"><img class="pic" src="${esc(S.photo)}" alt="Photo to send"></div>`:''}<button class="btn go">Send request</button></form>
+ <div class="card" style="margin:0"><img class="pic" src="${leakArt()}" alt="Drawing of a leaking pipe" style="max-width:none;margin-bottom:16px"><h2>Showing this to someone?</h2><p>Fill the form with a leaking pipe to follow the guided story.</p><p style="margin-top:14px"><button class="btn" data-act="sample">Use the sample leak</button></p></div></div>`)},
 'owner-home'(){const w=S.jobs.filter(j=>j.s===1&&U[j.u].p.o==='dana'),st=statement('dana'),us=ofOwner('dana'),T=f=>usd(sum(st,f));
- return `<div class="in">${head('Hello, Dana',`${us.filter(u=>u.who).length} of ${us.length} homes occupied, ${us.filter(isPaid).length} paid this month`)}
- ${w.map(j=>`<section><div class="panel two"><div><h2>Approve this repair?</h2><p><b>${esc(j.t)}</b> at ${esc(place(U[j.u]))}</p><p style="margin:6px 0 14px">${esc(j.d)}</p><p class="big">${usd(j.cost)}</p><p class="mute" style="margin-bottom:16px">${esc(j.ven)}, visit on ${vis(j)}</p><div class="row"><button class="btn go" data-act="approve" data-k="${j.id}">Approve ${usd(j.cost)}</button><button class="btn" data-act="decline" data-k="${j.id}">Ask for another quote</button></div></div>${j.ph?`<img class="pic" src="${esc(j.ph)}" alt="Photo from the tenant">`:''}</div></section>`).join('')}
- <section class="two"><div><h2>December statement, live</h2><table class="stack"><thead><tr><th>Building<th>Rent<th>Fee, 8%<th>Repairs<th>To you</tr></thead><tbody>${st.map(x=>`<tr><td data-l="Building">${x.p.n}</td><td data-l="Rent" class="num">${usd(x.rent)}</td><td data-l="Fee, 8%" class="num">${usd(-x.fee)}</td><td data-l="Repairs" class="num">${usd(-x.rep)}</td><td data-l="To you" class="num"><b>${usd(x.net)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td data-l="Building">Total</td><td data-l="Rent" class="num">${T(x=>x.rent)}</td><td data-l="Fee, 8%" class="num">${T(x=>-x.fee)}</td><td data-l="Repairs" class="num">${T(x=>-x.rep)}</td><td data-l="To you" class="num">${T(x=>x.net)}</td></tr></tfoot></table><p class="small mute" style="margin-top:8px">Repairs appear as soon as they are approved.</p>
- <form id="limit" style="margin-top:28px"><h2>Your spending limit</h2><label for="lim">Repairs up to this amount are booked without asking you</label><div class="row"><input id="lim" type="number" min="0" max="5000" step="10" required value="${S.limit}" style="width:140px"><button class="btn">Save limit</button></div></form></div>
- <div><h2>What has happened</h2><ul class="time">${S.ev.filter(e=>['mar','ald2'].includes(e.p)).map(feed).join('')}</ul></div></section>
- <section><h2>Monthly update</h2>${S.updates.dana?`<p class="letter panel">${esc(S.updates.dana)}</p>`:'<p class="mute">Your December update has not been sent yet.</p>'}</section></div>`}
+ return page('Hello, Dana',`${us.filter(u=>u.who).length} of ${us.length} homes occupied, ${us.filter(isPaid).length} paid this month`,`
+ ${w.map(j=>`<div class="card grid two"><div><h2>Approve this repair?</h2><p><b>${esc(j.t)}</b> at ${esc(place(U[j.u]))}</p><p style="margin:6px 0 14px">${esc(j.d)}</p><p class="big">${usd(j.cost)}</p><p class="mute" style="margin-bottom:16px">${esc(j.ven)}, visit on ${vis(j)}</p><div class="row"><button class="btn go" data-act="approve" data-k="${j.id}">Approve ${usd(j.cost)}</button><button class="btn" data-act="decline" data-k="${j.id}">Ask for another quote</button></div></div>${j.ph?`<img class="pic" style="max-width:none" src="${esc(j.ph)}" alt="Photo from the tenant">`:''}</div>`).join('')}
+ <div class="grid two"><div class="grid"><div class="card"><p class="mute">Your December balance so far</p><p class="big" style="margin-bottom:16px">${cnt(sum(st,x=>x.net),'$')}</p><h2>Live statement</h2><table class="stack"><thead><tr><th>Building<th>Rent<th>Fee, 8%<th>Repairs<th>To you</tr></thead><tbody>${st.map(x=>`<tr><td data-l="Building">${x.p.n}</td><td data-l="Rent" class="num">${usd(x.rent)}</td><td data-l="Fee, 8%" class="num">${usd(-x.fee)}</td><td data-l="Repairs" class="num">${usd(-x.rep)}</td><td data-l="To you" class="num"><b>${usd(x.net)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td data-l="Building">Total</td><td data-l="Rent" class="num">${T(x=>x.rent)}</td><td data-l="Fee, 8%" class="num">${T(x=>-x.fee)}</td><td data-l="Repairs" class="num">${T(x=>-x.rep)}</td><td data-l="To you" class="num">${T(x=>x.net)}</td></tr></tfoot></table><p class="small mute" style="margin-top:8px">Repairs appear as soon as they are approved.</p></div>
+ <div class="card" style="margin:0"><h2>Monthly update</h2>${S.updates.dana?`<p class="letter">${esc(S.updates.dana)}</p>`:'<p class="mute">Your December update has not been sent yet.</p>'}</div></div>
+ <div class="grid"><div class="card" style="margin:0"><h2>What has happened</h2><ul class="time">${S.ev.filter(e=>['mar','ald2'].includes(e.p)).map(feed).join('')}</ul></div>
+ <form id="limit" class="card" style="margin:0"><h2>Your spending limit</h2><label for="lim">Repairs up to this amount are booked without asking you</label><div class="row"><input id="lim" type="number" min="0" max="5000" step="10" required value="${S.limit}" style="width:140px"><button class="btn">Save limit</button></div></form></div></div>`,building(props[1],1)+building(props[2],.95))}
 };
 const vis=j=>{const[y,m,d]=j.visit.split('-');return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'})};
 const roleOf=r=>r.startsWith('tenant')?'tenant':r==='owner-home'?'owner':'manager';
-const tabs={manager:[['dashboard','Dashboard'],['properties','Properties'],['rent','Rent'],['repairs','Repairs'],['leases','Leases'],['owner-updates','Owner updates']],tenant:[['tenant-home','My home'],['tenant-report','Report a problem']],owner:[['owner-home','My properties']]};
+const tabs={manager:[['dashboard','Dashboard','dash'],['properties','Properties','build'],['rent','Rent','cash'],['repairs','Repairs','tool'],['leases','Leases','lease'],['owner-updates','Owner updates','mail']],tenant:[['tenant-home','My home','home'],['tenant-report','Report a problem','alert']],owner:[['owner-home','My properties','build']]};
 const route=()=>{const h=location.hash.slice(1);return h.startsWith('property-')||Object.hasOwn(pages,h)&&h!=='property'?h:'dashboard'};
 
 /* ---------- repair window ---------- */
@@ -235,14 +311,18 @@ const story=()=>{const j=S.jobs.find(x=>x.id===S.story);
  if(j.s===1)return[3,'As the owner, approve the quote.','owner-home'];
  if(!S.updates.dana)return[4,'As the manager, check and send Dana’s monthly update.','owner-updates'];
  return[5,'Story complete. See everything from the owner’s side.','owner-home']};
-const guide=()=>{const g=story();$('#guide').innerHTML='<div class="in">'+(S.guide?`<p><b>${g[0]<5?`Guided story, step ${g[0]} of 4`:'Guided story'}</b><br>${g[1]}</p><button data-act="goto" data-k="${g[2]}">Take me there</button><button class="quiet" data-act="guide">Hide</button>`:'<button class="quiet" data-act="guide">Show the guided story</button>')+'</div>'};
+const guide=()=>{const g=story();$('#guide').innerHTML=S.guide?`<p><b>${g[0]<5?`Guided story, step ${g[0]} of 4`:'Guided story'}</b><br>${g[1]}</p><div class="dots" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=g[0]?'on':''}"></i>`).join('')}</div><span class="row" style="gap:4px"><button data-act="goto" data-k="${g[2]}">Take me there</button><button class="quiet" data-act="guide">Hide</button></span>`:'<button class="quiet" data-act="guide">Show the guided story</button>'};
 
 /* ---------- render and actions ---------- */
 const fill=()=>{for(const[k,v]of Object.entries(S.f)){const e=document.getElementById(k);if(e)e.value=v}};
-const render=()=>{const r=route(),role=roleOf(r);
+/* Numbers count up when a page opens; the real value is already in the page. */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const count=()=>{const els=[...document.querySelectorAll('#main [data-n]')],t0=performance.now();const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/750)),e=1-(1-k)**3;for(const x of els){const n=x.dataset.n*e;x.textContent=x.dataset.m?usd(n):Math.round(n)}if(k<1&&els[0]?.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)};
+let last=null;
+const render=()=>{const r=route(),role=roleOf(r),fresh=r!==last;last=r;document.documentElement.style.setProperty('--t',-(performance.now()/1000+7).toFixed(1)+'s');document.documentElement.classList.toggle('still',!!S.still);$('#still').textContent=S.still?'Play motion':'Pause motion';
  $('#roles').innerHTML=[['manager','dashboard','Manager'],['tenant','tenant-home','Tenant'],['owner','owner-home','Owner']].map(x=>`<a href="#${x[1]}" ${x[0]===role?'aria-current="true"':''}>${x[2]}</a>`).join('');
- $('#tabs').innerHTML=tabs[role].map(x=>`<a href="#${x[0]}" ${x[0]===r||x[0]==='properties'&&r.startsWith('property-')?'aria-current="page"':''}>${x[1]}</a>`).join('');
- $('#main').innerHTML=r.startsWith('property-')?pages.property(r.slice(9)):pages[r]();fill();guide();if(openJob)jobView()};
+ $('#tabs').innerHTML=tabs[role].map(x=>`<a href="#${x[0]}" ${x[0]===r||x[0]==='properties'&&r.startsWith('property-')?'aria-current="page"':''}>${ic(x[2])}${x[1]}${x[0]==='repairs'&&S.jobs.some(j=>!j.s)?`<em aria-label="${S.jobs.filter(j=>!j.s).length} new">${S.jobs.filter(j=>!j.s).length}</em>`:''}</a>`).join('');
+ $('#main').innerHTML=r.startsWith('property-')?pages.property(r.slice(9)):pages[r]();$('#main').className=fresh?'enter':'';if(fresh){document.querySelectorAll('#main .card,#main .col').forEach((e,i)=>e.style.setProperty('--d',Math.min(i,9)));if(!calm.matches&&!S.still)count()}fill();guide();if(openJob)jobView()};
 let tt;const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-act="undo">Undo</button>':'<span></span>'}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,7000)};
 const commit=(m,fn)=>{prev=JSON.stringify(S);fn();save();render();toast(m,1)};
 const clear=(...k)=>k.forEach(x=>delete S.f[x]),job=k=>S.jobs.find(j=>j.id===+k);
@@ -263,6 +343,7 @@ const act={
  sample:()=>{S.f['r-title']='Pipe leaking under the kitchen sink';S.f['r-desc']='Water is dripping from the pipe and pooling in the cupboard. I have put a bucket under it.';S.photo=leakArt();save();render();$('#report button').focus()},
  goto:k=>{$('#dlg').close();if(route()===k){scrollTo(0,0);$('h1').focus()}else location.hash=k},
  guide:()=>{S.guide=!S.guide;save();guide()},
+ still:()=>{S.still=!S.still;save();render()},
  undo:()=>{if(!prev)return;S=JSON.parse(prev);prev=null;save();$('#toast').hidden=true;render()},
  reset:()=>{const keep=JSON.stringify(S);S=seed();ui={rent:'all',q:''};save();location.hash='dashboard';render();scrollTo(0,0);prev=keep;toast('Demo restarted',1)}
 };
